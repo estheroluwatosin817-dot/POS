@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="profile-page">
+    <h1>My Profile</h1>
+    <div class="profile-card">
+        <div class="profile-avatar">{{ user.username[0]|upper }}</div>
+        <div class="profile-info">
+            <h2>{{ user.username }}</h2>
+            <p class="profile-role">{{ user.role|title }}</p>
+            <p class="profile-joined">Joined: {{ user.created[:10] }}</p>
+        </div>
+    </div>
+    <div class="profile-stats">
+        <div class="stat-card">
+            <span class="stat-number">{{ order_count }}</span>
+            <span class="stat-label">Orders</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">${{ "%.2f"|format(total_spent) }}</span>
+            <span class="stat-label">Total Spent</span>
+        </div>
+    </div>
+    <div class="profile-actions">
+        <a href="{{ url_for('orders') }}" class="btn btn-primary">View Orders</a>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Browse Products</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="checkout-layout">
+    <div class="checkout-items">
+        <h3>Order Summary</h3>
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ "%.2f"|format(item.price) }}</td>
+                    <td>${{ "%.2f"|format(item.subtotal) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3 class="checkout-total">Total: ${{ "%.2f"|format(total) }}</h3>
+    </div>
+    <div class="checkout-form">
+        <h3>Payment Method</h3>
+        <form action="{{ url_for('checkout_complete') }}" method="POST">
+            <div class="form-group">
+                <select name="payment_method" class="form-select" required>
+                    <option value="Cash" selected>Cash</option>
+                    <option value="Card">Card</option>
+                    <option value="Mobile">Mobile Payment</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Pay ${{ "%.2f"|format(total) }}</button>
+        </form>
+        <p style="margin-top:0.75rem;font-size:0.8rem;color:#64748b;text-align:center;">Your order will be processed immediately</p>
+    </div>
+</div>
+{% endblock %}

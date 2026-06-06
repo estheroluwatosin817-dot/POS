@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+generate_images.py
+generate_realistic_images.py
+kit_pos.py
+kit_pos_full.py
+images/
+receipts/

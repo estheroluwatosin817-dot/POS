@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="product-detail">
+    <div class="detail-image">
+        <img src="{{ product_image_url(product) }}" alt="{{ product.name }}">
+    </div>
+    <div class="detail-info">
+        <h1>{{ product.name }}</h1>
+        <p class="detail-category">{{ product.category }}</p>
+        <p class="detail-price">${{ "%.2f"|format(product.price) }}</p>
+        <p class="detail-stock">Stock: {{ product.quantity }}</p>
+        {% if product.quantity > 0 %}
+            <p class="detail-availability in-stock">In Stock</p>
+        {% else %}
+            <p class="detail-availability out-of-stock">Out of Stock</p>
+        {% endif %}
+        <div class="detail-desc">{{ product.description or "No description available." }}</div>
+        {% if session.username and product.quantity > 0 %}
+            <form action="{{ url_for('cart_add', product_id=product.product_id) }}" method="POST" class="buy-form">
+                <input type="number" name="quantity" value="1" min="1" max="{{ product.quantity }}" class="qty-input-lg">
+                <button type="submit" class="btn btn-primary btn-lg">Add to Cart</button>
+            </form>
+        {% elif not session.username %}
+            <p class="login-prompt"><a href="{{ url_for('login') }}">Login</a> to add items to cart</p>
+        {% endif %}
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">&larr; Back to Products</a>
+    </div>
+</div>
+{% endblock %}

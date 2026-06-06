@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <a href="{{ url_for('admin_add_product') }}" class="btn btn-primary">+ Add Product</a>
+</div>
+
+<div class="admin-stats">
+    <div class="stat-card">
+        <span class="stat-number">${{ "%.2f"|format(total_revenue) }}</span>
+        <span class="stat-label">Total Revenue</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ total_orders }}</span>
+        <span class="stat-label">Total Orders</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ products|list|length }}</span>
+        <span class="stat-label">Products</span>
+    </div>
+    <div class="stat-card warning">
+        <span class="stat-number">{{ low_stock|length }}</span>
+        <span class="stat-label">Low Stock Items</span>
+    </div>
+</div>
+
+{% if low_stock %}
+<div class="low-stock-alert">
+    <h3>Low Stock Alert</h3>
+    <ul>
+        {% for p in low_stock %}
+        <li>{{ p.name }} - Only {{ p.quantity }} left (threshold: {{ p.restock_threshold }})</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<h2 style="margin-top:2rem;margin-bottom:1rem;">Manage Products</h2>
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in products %}
+        <tr class="{% if p.quantity <= p.restock_threshold %}low-stock-row{% endif %}">
+            <td>{{ p.product_id }}</td>
+            <td><img src="{{ product_image_url(p) }}" alt="" class="admin-thumb"></td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category }}</td>
+            <td>${{ "%.2f"|format(p.price) }}</td>
+            <td>{{ p.quantity }}</td>
+            <td class="actions">
+                <a href="{{ url_for('admin_edit_product', product_id=p.product_id) }}" class="btn btn-sm btn-edit">Edit</a>
+                <form action="{{ url_for('admin_delete_product', product_id=p.product_id) }}" method="POST" style="display:inline" onsubmit="return confirm('Delete {{ p.name }}?')">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

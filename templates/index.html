@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<div class="search-bar">
+    <form method="GET" action="{{ url_for('index') }}">
+        <input type="text" name="q" placeholder="Search products..." value="{{ q }}" class="search-input">
+        <select name="cat" class="cat-select" onchange="this.form.submit()">
+            <option value="All" {% if selected_cat == 'All' %}selected{% endif %}>All Categories</option>
+            {% for cat in categories %}
+                <option value="{{ cat }}" {% if selected_cat == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+        </select>
+        {% if q or selected_cat != 'All' %}
+            <a href="{{ url_for('index') }}" class="btn btn-sm btn-secondary">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="product-grid">
+    {% if products %}
+        {% for p in products %}
+            <div class="product-card">
+                <a href="{{ url_for('product_detail', product_id=p.product_id) }}">
+                    <img src="{{ product_image_url(p) }}" alt="{{ p.name }}" class="product-img" loading="lazy">
+                </a>
+                <div class="product-info">
+                    <a href="{{ url_for('product_detail', product_id=p.product_id) }}" class="product-name">{{ p.name }}</a>
+                    <div class="product-category">{{ p.category }}</div>
+                    <div class="product-price">${{ "%.2f"|format(p.price) }}</div>
+                    <div class="product-stock">Stock: {{ p.quantity }}</div>
+                    {% if session.username and p.quantity > 0 %}
+                        <form action="{{ url_for('cart_add', product_id=p.product_id) }}" method="POST" class="add-cart-form">
+                            <input type="number" name="quantity" value="1" min="1" max="{{ p.quantity }}" class="qty-input">
+                            <button type="submit" class="btn btn-sm btn-primary">Add to Cart</button>
+                        </form>
+                    {% elif p.quantity == 0 %}
+                        <span class="out-of-stock">Out of Stock</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-results">No products found</p>
+    {% endif %}
+</div>
+{% endblock %}

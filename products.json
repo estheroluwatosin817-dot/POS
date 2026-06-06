@@ -5,8 +5,9 @@
         "category": "Electronics",
         "price": 19.99,
         "quantity": 22,
-        "image": "mouse.ppm",
-        "restock_threshold": 5
+        "image": "mouse.png",
+        "restock_threshold": 5,
+        "description": "Ergonomic wireless mouse with smooth tracking."
     },
     {
         "product_id": "P002",
@@ -14,8 +15,9 @@
         "category": "Electronics",
         "price": 49.99,
         "quantity": 17,
-        "image": "headphones.ppm",
-        "restock_threshold": 5
+        "image": "headphones.png",
+        "restock_threshold": 5,
+        "description": "Noise-cancelling Bluetooth headphones with great sound."
     },
     {
         "product_id": "P003",
@@ -23,8 +25,9 @@
         "category": "Home",
         "price": 9.99,
         "quantity": 30,
-        "image": "mug.ppm",
-        "restock_threshold": 5
+        "image": "mug.png",
+        "restock_threshold": 5,
+        "description": "Ceramic coffee mug, perfect for your morning brew."
     },
     {
         "product_id": "P004",
@@ -32,8 +35,9 @@
         "category": "Office",
         "price": 4.99,
         "quantity": 40,
-        "image": "notebook.ppm",
-        "restock_threshold": 5
+        "image": "notebook.png",
+        "restock_threshold": 5,
+        "description": "College-ruled notebook with 200 pages."
     },
     {
         "product_id": "P005",
@@ -41,8 +45,9 @@
         "category": "Home",
         "price": 24.99,
         "quantity": 12,
-        "image": "lamp.ppm",
-        "restock_threshold": 4
+        "image": "lamp.png",
+        "restock_threshold": 4,
+        "description": "Adjustable LED desk lamp with multiple brightness levels."
     },
     {
         "product_id": "P006",
@@ -50,8 +55,9 @@
         "category": "Electronics",
         "price": 14.99,
         "quantity": 25,
-        "image": "charger.ppm",
-        "restock_threshold": 5
+        "image": "charger.png",
+        "restock_threshold": 5,
+        "description": "Fast-charging USB-C charger compatible with most devices."
     },
     {
         "product_id": "P007",
@@ -59,8 +65,9 @@
         "category": "Fashion",
         "price": 29.99,
         "quantity": 18,
-        "image": "wallet.ppm",
-        "restock_threshold": 4
+        "image": "wallet.png",
+        "restock_threshold": 4,
+        "description": "Genuine leather wallet with multiple card slots."
     },
     {
         "product_id": "P008",
@@ -68,8 +75,9 @@
         "category": "Sports",
         "price": 12.99,
         "quantity": 22,
-        "image": "bottle.ppm",
-        "restock_threshold": 6
+        "image": "bottle.png",
+        "restock_threshold": 6,
+        "description": "Stainless steel water bottle, keeps drinks cold for 24 hours."
     },
     {
         "product_id": "P009",
@@ -77,8 +85,9 @@
         "category": "Electronics",
         "price": 34.99,
         "quantity": 14,
-        "image": "keyboard.ppm",
-        "restock_threshold": 4
+        "image": "keyboard.png",
+        "restock_threshold": 4,
+        "description": "Full-size wireless keyboard with quiet keys."
     },
     {
         "product_id": "P010",
@@ -86,8 +95,9 @@
         "category": "Fashion",
         "price": 49.99,
         "quantity": 16,
-        "image": "backpack.ppm",
-        "restock_threshold": 5
+        "image": "backpack.png",
+        "restock_threshold": 5,
+        "description": "Spacious travel backpack with laptop compartment."
     },
     {
         "product_id": "P011",
@@ -95,8 +105,9 @@
         "category": "Office",
         "price": 11.99,
         "quantity": 28,
-        "image": "planner.ppm",
-        "restock_threshold": 5
+        "image": "planner.png",
+        "restock_threshold": 5,
+        "description": "Daily planner to keep your schedule organized."
     },
     {
         "product_id": "P012",
@@ -104,7 +115,8 @@
         "category": "Fashion",
         "price": 69.99,
         "quantity": 12,
-        "image": "headphones.ppm",
-        "restock_threshold": 4
+        "image": "shoes.png",
+        "restock_threshold": 4,
+        "description": "Lightweight running shoes with cushioned sole."
     }
 ]
