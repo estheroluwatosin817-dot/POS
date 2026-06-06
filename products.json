@@ -1,0 +1,110 @@
+[
+    {
+        "product_id": "P001",
+        "name": "Wireless Mouse",
+        "category": "Electronics",
+        "price": 19.99,
+        "quantity": 22,
+        "image": "mouse.ppm",
+        "restock_threshold": 5
+    },
+    {
+        "product_id": "P002",
+        "name": "Bluetooth Headphones",
+        "category": "Electronics",
+        "price": 49.99,
+        "quantity": 17,
+        "image": "headphones.ppm",
+        "restock_threshold": 5
+    },
+    {
+        "product_id": "P003",
+        "name": "Coffee Mug",
+        "category": "Home",
+        "price": 9.99,
+        "quantity": 30,
+        "image": "mug.ppm",
+        "restock_threshold": 5
+    },
+    {
+        "product_id": "P004",
+        "name": "Notebook",
+        "category": "Office",
+        "price": 4.99,
+        "quantity": 40,
+        "image": "notebook.ppm",
+        "restock_threshold": 5
+    },
+    {
+        "product_id": "P005",
+        "name": "Desk Lamp",
+        "category": "Home",
+        "price": 24.99,
+        "quantity": 12,
+        "image": "lamp.ppm",
+        "restock_threshold": 4
+    },
+    {
+        "product_id": "P006",
+        "name": "USB-C Charger",
+        "category": "Electronics",
+        "price": 14.99,
+        "quantity": 25,
+        "image": "charger.ppm",
+        "restock_threshold": 5
+    },
+    {
+        "product_id": "P007",
+        "name": "Leather Wallet",
+        "category": "Fashion",
+        "price": 29.99,
+        "quantity": 18,
+        "image": "wallet.ppm",
+        "restock_threshold": 4
+    },
+    {
+        "product_id": "P008",
+        "name": "Water Bottle",
+        "category": "Sports",
+        "price": 12.99,
+        "quantity": 22,
+        "image": "bottle.ppm",
+        "restock_threshold": 6
+    },
+    {
+        "product_id": "P009",
+        "name": "Wireless Keyboard",
+        "category": "Electronics",
+        "price": 34.99,
+        "quantity": 14,
+        "image": "keyboard.ppm",
+        "restock_threshold": 4
+    },
+    {
+        "product_id": "P010",
+        "name": "Travel Backpack",
+        "category": "Fashion",
+        "price": 49.99,
+        "quantity": 16,
+        "image": "backpack.ppm",
+        "restock_threshold": 5
+    },
+    {
+        "product_id": "P011",
+        "name": "Daily Planner",
+        "category": "Office",
+        "price": 11.99,
+        "quantity": 28,
+        "image": "planner.ppm",
+        "restock_threshold": 5
+    },
+    {
+        "product_id": "P012",
+        "name": "Running Shoes",
+        "category": "Fashion",
+        "price": 69.99,
+        "quantity": 12,
+        "image": "headphones.ppm",
+        "restock_threshold": 4
+    }
+]

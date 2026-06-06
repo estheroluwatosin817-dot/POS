@@ -1,0 +1,14 @@
+[
+    {
+        "username": "admin",
+        "password": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+        "role": "admin",
+        "created": "2026-06-06T12:17:24.781903"
+    },
+    {
+        "username": "KIT",
+        "password": "46b114d4afdb2b3e4b14c69e7b70246e249c70fb0e3e39bb1723bc087a1a94d0",
+        "role": "user",
+        "created": "2026-06-06T12:18:21.125125"
+    }
+]
